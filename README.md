@@ -129,3 +129,7 @@ Building this helped me understand:
 - Basic error handling
 
 Feel free to use this as a starting point for your own projects!
+<img width="1476" height="909" alt="Screenshot 2025-12-30 180035" src="https://github.com/user-attachments/assets/22241607-f81e-4170-8167-928980a3e23f" />
+<img width="1107" height="842" alt="Screenshot 2025-12-30 181639" src="https://github.com/user-attachments/assets/d75e94d0-85f6-4f10-9449-87f24db2cf07" />
+
+
