@@ -107,7 +107,6 @@ All task endpoints need a JWT token in the Authorization header: `Bearer <token>
 
 ## Notes on Scaling
 
-Right now this is set up for learning and small projects. If you wanted to scale it:
 
 - Add rate limiting to prevent abuse
 - Use environment-specific configs (dev/staging/prod)
@@ -117,7 +116,6 @@ Right now this is set up for learning and small projects. If you wanted to scale
 - Use a more robust token refresh strategy
 - Add database indexes for better query performance
 
-But for a personal project or portfolio piece, it works great as-is.
 
 ## What I Learned
 
@@ -128,7 +126,6 @@ Building this helped me understand:
 - MongoDB with Mongoose
 - Basic error handling
 
-Feel free to use this as a starting point for your own projects!
 <img width="1476" height="909" alt="Screenshot 2025-12-30 180035" src="https://github.com/user-attachments/assets/22241607-f81e-4170-8167-928980a3e23f" />
 <img width="1107" height="842" alt="Screenshot 2025-12-30 181639" src="https://github.com/user-attachments/assets/d75e94d0-85f6-4f10-9449-87f24db2cf07" />
 
