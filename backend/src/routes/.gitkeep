@@ -1,0 +1,4 @@
+# Routes folder
+# Place API route definitions here (authRoutes, taskRoutes, etc.)
+# Routes define endpoints and link to controllers
+

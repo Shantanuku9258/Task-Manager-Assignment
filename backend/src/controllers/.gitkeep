@@ -1,0 +1,4 @@
+# Controllers folder
+# Place request handlers here (authController, taskController, etc.)
+# Controllers handle business logic and call models
+

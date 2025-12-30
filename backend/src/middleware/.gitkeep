@@ -1,0 +1,3 @@
+# Middleware folder
+# Place custom middleware here (authMiddleware, errorHandler, validation, etc.)
+
