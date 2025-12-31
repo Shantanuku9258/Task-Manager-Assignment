@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { getTasks, createTask, updateTask, deleteTask } from '../services/taskService.js';
 import AddTaskForm from '../components/AddTaskForm.jsx';
 import TaskList from '../components/TaskList.jsx';
+import TaskCard from '../components/TaskCard.jsx';
 
 const Dashboard = () => {
   const navigate = useNavigate();
@@ -141,24 +142,31 @@ const Dashboard = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gradient-to-b from-gray-50 via-white to-gray-50">
       {/* Top Navigation */}
-      <div className="bg-white border-b border-gray-200 shadow-sm sticky top-0 z-10">
+      <div className="bg-white/80 backdrop-blur-sm border-b border-gray-200 sticky top-0 z-20">
         <div className="max-w-7xl mx-auto px-6 py-4">
-          <div className="flex justify-between items-center">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-xl flex items-center justify-center shadow-md">
+              <div className="w-12 h-12 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-2xl flex items-center justify-center shadow-lg">
                 <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
                 </svg>
               </div>
-              <h1 className="text-xl font-bold text-gray-900">Task Manager</h1>
+              <div>
+                <h1 className="text-2xl font-extrabold text-gray-900">Task Manager</h1>
+                <p className="text-sm text-gray-500">Organize your day — fast, simple, and beautiful</p>
+              </div>
             </div>
+
             <div className="flex items-center gap-4">
-              <span className="text-sm font-medium text-gray-700">{userName}</span>
+              <div className="text-right">
+                <p className="text-sm font-medium text-gray-700">{userName}</p>
+                <p className="text-xs text-gray-400">Member</p>
+              </div>
               <button
                 onClick={handleLogout}
-                className="text-sm text-gray-600 hover:text-gray-900 transition-colors px-4 py-2 rounded-lg hover:bg-gray-50 font-medium"
+                className="px-3 py-2 bg-white border border-gray-200 rounded-lg text-sm text-gray-700 hover:shadow focus:outline-none"
               >
                 Logout
               </button>
@@ -179,44 +187,38 @@ const Dashboard = () => {
 
         {/* Summary Cards */}
         {!loading && !error && (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-            <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-6">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-sm font-medium text-gray-600 mb-1">Total Tasks</p>
-                  <p className="text-3xl font-bold text-gray-900">{Array.isArray(tasks) ? tasks.length : 0}</p>
-                </div>
-                <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center">
-                  <svg className="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
-                  </svg>
-                </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+            <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 flex items-center justify-between">
+              <div>
+                <p className="text-sm font-medium text-gray-500 mb-1">Total Tasks</p>
+                <p className="text-2xl font-semibold text-gray-900">{Array.isArray(tasks) ? tasks.length : 0}</p>
+              </div>
+              <div className="w-12 h-12 bg-gradient-to-br from-indigo-50 to-blue-50 rounded-xl flex items-center justify-center">
+                <svg className="w-6 h-6 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                </svg>
               </div>
             </div>
-            <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-6">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-sm font-medium text-gray-600 mb-1">Active Tasks</p>
-                  <p className="text-3xl font-bold text-blue-600">{Array.isArray(activeTasks) ? activeTasks.length : 0}</p>
-                </div>
-                <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center">
-                  <svg className="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                  </svg>
-                </div>
+            <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 flex items-center justify-between">
+              <div>
+                <p className="text-sm font-medium text-gray-500 mb-1">Active Tasks</p>
+                <p className="text-2xl font-semibold text-blue-600">{Array.isArray(activeTasks) ? activeTasks.length : 0}</p>
+              </div>
+              <div className="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center">
+                <svg className="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
               </div>
             </div>
-            <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-6">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-sm font-medium text-gray-600 mb-1">Completed</p>
-                  <p className="text-3xl font-bold text-gray-500">{Array.isArray(completedTasks) ? completedTasks.length : 0}</p>
-                </div>
-                <div className="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center">
-                  <svg className="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                  </svg>
-                </div>
+            <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 flex items-center justify-between">
+              <div>
+                <p className="text-sm font-medium text-gray-500 mb-1">Completed</p>
+                <p className="text-2xl font-semibold text-gray-600">{Array.isArray(completedTasks) ? completedTasks.length : 0}</p>
+              </div>
+              <div className="w-12 h-12 bg-green-50 rounded-xl flex items-center justify-center">
+                <svg className="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                </svg>
               </div>
             </div>
           </div>
@@ -234,14 +236,26 @@ const Dashboard = () => {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search tasks..."
-              className="w-full pl-12 pr-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/20 transition-all bg-white shadow-sm"
+              placeholder="Search tasks, descriptions, categories..."
+              className="w-full pl-12 pr-4 py-3 border border-gray-200 rounded-2xl focus:outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-200 transition-all bg-white shadow-sm"
             />
+            {searchQuery && (
+              <button
+                onClick={() => setSearchQuery('')}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-gray-500 hover:text-gray-700"
+              >
+                Clear
+              </button>
+            )}
           </div>
         </div>
 
         {/* Add Task Form */}
-        <AddTaskForm onSubmit={handleCreateTask} />
+        <div className="mb-6">
+          <div className="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm">
+            <AddTaskForm onSubmit={handleCreateTask} />
+          </div>
+        </div>
 
         {/* Tasks Sections */}
         {error ? (
@@ -269,21 +283,21 @@ const Dashboard = () => {
                 )}
               </div>
               {filteredActiveTasks.length === 0 ? (
-                <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-12 text-center">
+                <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-12 text-center">
                   <div className="text-gray-300 mb-4">
-                    <svg className="w-20 h-20 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg className="w-16 h-16 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
                   </div>
-                  <p className="text-gray-600 font-medium text-lg mb-1">
+                  <p className="text-gray-700 font-semibold text-lg mb-1">
                     {searchQuery ? 'No active tasks found' : 'All caught up!'}
                   </p>
                   <p className="text-gray-500 text-sm">
-                    {searchQuery ? 'Try a different search term.' : 'You have no active tasks. Great job!'}
+                    {searchQuery ? 'Try a different search term.' : 'Create a task to get started — it only takes a second.'}
                   </p>
                 </div>
               ) : (
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                   {filteredActiveTasks.map((task) => 
                     task && task._id ? (
                       <TaskCard
@@ -308,11 +322,11 @@ const Dashboard = () => {
                   </span>
                 </div>
                 {filteredCompletedTasks.length === 0 ? (
-                  <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-8 text-center">
+                  <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-8 text-center">
                     <p className="text-gray-500 text-sm">No completed tasks match your search.</p>
                   </div>
                 ) : (
-                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                     {filteredCompletedTasks.map((task) => 
                       task && task._id ? (
                         <TaskCard

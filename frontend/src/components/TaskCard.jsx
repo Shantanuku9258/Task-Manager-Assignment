@@ -55,7 +55,7 @@ const TaskCard = ({ task, onUpdate, onDelete }) => {
 
   if (isEditing) {
     return (
-      <div className="bg-white border border-gray-200 rounded-xl p-5 shadow-md">
+      <div className="bg-white border border-gray-200 rounded-2xl p-5 shadow-md">
         <div className="space-y-4">
           <input
             type="text"
@@ -100,39 +100,56 @@ const TaskCard = ({ task, onUpdate, onDelete }) => {
   }
 
   return (
-    <div className={`bg-white border-2 ${completed ? 'border-gray-200 bg-gray-50' : 'border-gray-200'} rounded-xl p-5 shadow-sm hover:shadow-md transition-all ${completed ? 'opacity-75' : ''}`}>
-      <div className="flex items-start gap-4">
-        <div className="flex-shrink-0 pt-0.5">
-          <input
-            type="checkbox"
-            checked={completed}
-            onChange={handleToggleComplete}
-            className="w-5 h-5 rounded border-2 border-gray-300 text-blue-600 focus:ring-2 focus:ring-blue-500 focus:ring-offset-0 cursor-pointer"
-          />
-        </div>
-        <div className="flex-1 min-w-0">
-          <h3 className={`font-bold text-gray-900 text-base leading-tight ${completed ? 'line-through text-gray-400' : ''}`}>
-            {task?.title || 'Untitled Task'}
-          </h3>
-          {task?.description && (
-            <p className={`text-sm text-gray-600 mt-2 leading-relaxed ${completed ? 'line-through text-gray-400' : ''}`}>
-              {task.description}
-            </p>
-          )}
-        </div>
-        <div className="flex gap-2 flex-shrink-0">
-          <button
-            onClick={() => setIsEditing(true)}
-            className="text-sm text-blue-600 hover:text-blue-700 font-semibold transition-colors px-3 py-1.5 rounded-lg hover:bg-blue-50"
-          >
-            Edit
-          </button>
-          <button
-            onClick={() => task?._id && onDelete(task._id)}
-            className="text-sm text-red-600 hover:text-red-700 font-semibold transition-colors px-3 py-1.5 rounded-lg hover:bg-red-50"
-          >
-            Delete
-          </button>
+    <div className={`relative flex items-start gap-4 rounded-2xl bg-white p-4 border ${completed ? 'border-gray-100 bg-gray-50/60' : 'border-gray-100'} shadow-sm hover:shadow-lg transition-transform transform hover:-translate-y-0.5`}> 
+      <div className={`w-1.5 rounded-l-2xl ${completed ? 'bg-green-400' : 'bg-indigo-500'} h-full absolute left-0 top-0 bottom-0`} />
+      <div className="pl-4 flex-shrink-0 pt-1">
+        <input
+          type="checkbox"
+          checked={completed}
+          onChange={handleToggleComplete}
+          className="w-5 h-5 rounded border-2 border-gray-300 text-blue-600 focus:ring-2 focus:ring-blue-500 cursor-pointer"
+        />
+      </div>
+      <div className="flex-1 min-w-0 pl-2">
+        <div className="flex items-start justify-between gap-3">
+          <div className="flex-1">
+            <h3 className={`font-semibold text-gray-900 text-base leading-tight ${completed ? 'line-through text-gray-400' : ''}`}>
+              {task?.title || 'Untitled Task'}
+            </h3>
+            {task?.description && (
+              <p className={`text-sm text-gray-600 mt-1 leading-relaxed ${completed ? 'line-through text-gray-400' : ''}`}>
+                {task.description}
+              </p>
+            )}
+            <div className="mt-3 flex flex-wrap items-center gap-2">
+              {task?.category && (
+                <span className="text-xs font-medium bg-indigo-50 text-indigo-700 px-2 py-1 rounded-full">{task.category}</span>
+              )}
+              {task?.dueDate && (
+                <span className="text-xs font-medium bg-red-50 text-red-600 px-2 py-1 rounded-full">
+                  Due: {new Date(task.dueDate).toLocaleDateString()}
+                </span>
+              )}
+              {completed && (
+                <span className="text-xs font-medium bg-green-50 text-green-700 px-2 py-1 rounded-full">Completed</span>
+              )}
+            </div>
+          </div>
+
+          <div className="flex gap-2 flex-shrink-0">
+            <button
+              onClick={() => setIsEditing(true)}
+              className="text-sm text-indigo-600 hover:text-indigo-700 font-semibold transition-colors px-3 py-1.5 rounded-lg hover:bg-indigo-50"
+            >
+              Edit
+            </button>
+            <button
+              onClick={() => task?._id && onDelete(task._id)}
+              className="text-sm text-red-600 hover:text-red-700 font-semibold transition-colors px-3 py-1.5 rounded-lg hover:bg-red-50"
+            >
+              Delete
+            </button>
+          </div>
         </div>
       </div>
     </div>
